@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Md Rahamat Ali | 3D Interactive Portfolio</title>
+    <!-- Tailwind CSS v4 CDN Link -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Yeh line paste kijiye Tailwind link ke theek neeche -->
+    <script src="https://unpkg.com"></script>
+
+    <!-- Three.js CDN Library for 3D Graphic Computations -->
+    <script src="https://cloudflare.com"></script>
+    <style>
+      /* Custom Mouse Follower Trailer Ball Stylings */
+      .cursor-ball {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #00f0ff;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.3s,
+          height 0.3s,
+          background-color 0.3s;
+      }
+      /* Pure CSS 3D Wireframe Module Sphere - No Internet Needed */
+      .sphere-container {
+        width: 300px;
+        height: 300px;
+        perspective: 800px;
+      }
+      .sphere-mesh {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: rotate-idle 12s linear infinite;
+        cursor: grab;
+      }
+      .sphere-mesh:active {
+        cursor: grabbing;
+      }
+      .circle-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 1.5px dashed #00f0ff;
+        border-radius: 50%;
+        opacity: 0.7;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+      }
+      .ring-1 {
+        transform: rotateY(0deg);
+      }
+      .ring-2 {
+        transform: rotateY(45deg);
+      }
+      .ring-3 {
+        transform: rotateY(90deg);
+      }
+      .ring-4 {
+        transform: rotateY(135deg);
+      }
+      .ring-5 {
+        transform: rotateX(45deg);
+      }
+      .ring-6 {
+        transform: rotateX(90deg);
+      }
+
+      .core-node {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 50px;
+        height: 50px;
+        background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+        border: 2px dotted #ec4899;
+        border-radius: 50%;
+        transform: translate3d(-50%, -50%, 0);
+        box-shadow: 0 0 25px #ec4899;
+      }
+
+      @keyframes rotate-idle {
+        0% {
+          transform: rotateX(0deg) rotateY(0deg);
+        }
+        100% {
+          transform: rotateX(360deg) rotateY(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#03001e] text-white font-sans overflow-x-hidden selection:bg-[#ec4899] selection:text-white relative"
+  >
+    <!-- 1. ACTUAL WORKING MOUSE CURSOR BALL -->
+    <div id="custom-cursor" class="cursor-ball hidden md:block"></div>
+
+    <!-- Header Navigation Interface -->
+    <header
+      class="fixed top-0 left-0 w-full bg-[#03001e]/60 backdrop-blur-xl z-40 border-b border-gray-900"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <a
+          href="#"
+          class="text-xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] to-[#ec4899]"
+          >&lt;RAHAMAT.3D /&gt;</a
+        >
+        <div
+          class="hidden md:flex items-center space-x-8 text-xs uppercase font-mono tracking-widest text-gray-400"
+        >
+          <a href="#about" class="hover:text-[#ec4899] transition-colors"
+            >About</a
+          >
+          <a href="#projects" class="hover:text-[#ec4899] transition-colors"
+            >Infrastructure</a
+          >
+        </div>
+        <div
+          class="bg-gray-950/80 border border-[#ec4899]/40 px-4 py-2 rounded-md text-xs font-mono text-[#ec4899]"
+        >
+          3D ENGINE ACTIVE
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section Container -->
+    <section
+      class="min-h-screen flex flex-col md:flex-row items-center justify-between max-w-6xl mx-auto px-6 pt-24 relative z-10"
+    >
+      <div
+        class="w-full md:w-1/2 text-center md:text-left mt-10 md:mt-0 order-2 md:order-1"
+      >
+        <div
+          class="inline-block border border-[#ec4899]/40 bg-[#ec4899]/5 px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-widest text-[#ec4899] mb-6"
+        >
+          Next-Gen System Architect
+        </div>
+        <h1
+          class="text-4xl sm:text-6xl font-black tracking-tighter mb-6 leading-none"
+        >
+          BUILDING IN <br />
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] via-[#7000ff] to-[#ec4899]"
+            >THREE DIMENSIONS</span
+          >
+        </h1>
+        <p
+          class="text-gray-300 text-base sm:text-lg max-w-xl mb-10 font-light leading-relaxed"
+        >
+          Click, drag, and interact with the tech module matrix grid on the
+          right. Compiled with your verified Tailwind v4 client script engine.
+        </p>
+        <div
+          class="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start"
+        >
+          <a
+            href="#projects"
+            class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#00f0ff] to-[#3b82f6] text-[#03001e] font-black rounded-xl text-center text-sm uppercase tracking-wider"
+          >
+            View My Work
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. STABILIZED 3D CANVAS WRAPPER (Forced size parameters for Three.js render) -->
+      <div
+        class="w-full md:w-[450px] h-[450px] min-h-[450px] mt-12 md:mt-0 order-1 md:order-2 flex items-center justify-center cursor-grab active:cursor-grabbing relative bg-gray-950/20 rounded-2xl border border-gray-900/50"
+        id="canvas-wrapper"
+      >
+        <div
+          class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#00f0ff] z-20 bg-black/80 px-3 py-1.5 rounded border border-gray-800 pointer-events-none tracking-widest shadow-lg"
+        >
+          🖱️ CLICK & DRAG TO ROTATE 360°
+        </div>
+        <!-- Canvas target box with forced style sizes -->
+        <!-- Canvas target box with pure CSS 3D Sphere Injection -->
+        <div class="sphere-container">
+          <div class="sphere-mesh" id="css-3d-sphere">
+            <div class="circle-ring ring-1"></div>
+            <div class="circle-ring ring-2"></div>
+            <div class="circle-ring ring-3"></div>
+            <div class="circle-ring ring-4"></div>
+            <div class="circle-ring ring-5"></div>
+            <div class="circle-ring ring-6"></div>
+            <div class="core-node"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Link Matrix Container -->
+    <section id="projects" class="py-24 px-6 max-w-4xl mx-auto relative z-10">
+      <h2
+        class="text-2xl font-black mb-12 flex items-center gap-4 tracking-widest uppercase"
+      >
+        <span class="text-[#ec4899] font-mono text-sm">02 //</span>
+        Infrastructure
+        <span class="h-[1px] bg-gray-800 flex-grow"></span>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a
+          href="https://github.io"
+          target="_blank"
+          class="bg-gray-950/50 border border-gray-900 p-6 rounded-xl hover:border-[#00f0ff] transition-all duration-300 group"
+        >
+          <div class="text-[#00f0ff] font-mono text-[10px] mb-3">
+            E-COMMERCE SYSTEM ↗
+          </div>
+          <h3 class="text-lg font-black text-white mb-2">Flipkart Clone</h3>
+          <p class="text-gray-400 text-xs font-light">
+            Intricate grid system optimization layers containing zero UI
+            elements shifting patterns.
+          </p>
+        </a>
+        <a
+          href="https://github.io"
+          target="_blank"
+          class="bg-gray-950/50 border border-gray-900 p-6 rounded-xl hover:border-[#00f0ff] transition-all duration-300 group"
+        >
+          <div class="text-[#00f0ff] font-mono text-[10px] mb-3">
+            PORTAL NODE ↗
+          </div>
+          <h3 class="text-lg font-black text-white mb-2">Shangrila UI</h3>
+          <p class="text-gray-400 text-xs font-light">
+            Commercial front layout optimized using lightweight layout component
+            trees.
+          </p>
+        </a>
+        <a
+          href="https://github.io"
+          target="_blank"
+          class="bg-gray-950/50 border border-gray-900 p-6 rounded-xl hover:border-[#00f0ff] transition-all duration-300 group"
+        >
+          <div class="text-[#00f0ff] font-mono text-[10px] mb-3">
+            ASYNC API ↗
+          </div>
+          <h3 class="text-lg font-black text-white mb-2">Live Joke API</h3>
+          <p class="text-gray-400 text-xs font-light">
+            Asynchronous scripting layers mapping data pipelines perfectly.
+          </p>
+        </a>
+      </div>
+    </section>
+    <!-- Contact Pipeline Section (Tailwind v4 Optimized) -->
+    <section
+      id="contact"
+      class="py-32 px-6 max-w-4xl mx-auto text-center relative z-10"
+    >
+      <h2
+        class="text-3xl font-black mb-4 uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-gray-500"
+      >
+        Secure Network Stream
+      </h2>
+      <p
+        class="text-gray-300 max-w-md mx-auto mb-16 text-sm sm:text-base font-light"
+      >
+        Initialize an active communication sequence. Interfacing available for
+        production integrations and advanced stack execution.
+      </p>
+
+      <form
+        id="contactForm"
+        class="max-w-xl mx-auto space-y-6 text-left relative bg-[#0c071c]/60 p-8 rounded-2xl border border-[#231548] backdrop-blur-md shadow-2xl group hover:border-[#ec4899]/30 transition-all duration-500"
+      >
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label
+              class="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#ec4899] mb-2"
+              >IDENTIFIER / NAME</label
+            >
+            <input
+              type="text"
+              id="name"
+              required
+              class="w-full bg-[#120B28]/90 border border-[#231548] rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#00f0ff] focus:shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all font-mono text-sm"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#ec4899] mb-2"
+              >ENDPOINT / EMAIL</label
+            >
+            <input
+              type="email"
+              id="email"
+              required
+              class="w-full bg-[#120B28]/90 border border-[#231548] rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#00f0ff] focus:shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all font-mono text-sm"
+            />
+          </div>
+        </div>
+        <div>
+          <label
+            class="block text-[10px] font-mono font-bold uppercase tracking-widest text-[#ec4899] mb-2"
+            >DATA PAYLOAD / MESSAGE</label
+          >
+          <textarea
+            id="message"
+            rows="4"
+            required
+            class="w-full bg-[#120B28]/90 border border-[#231548] rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#00f0ff] focus:shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all font-mono text-sm"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 bg-gradient-to-r from-[#A855F7] via-[#d946ef] to-[#00f0ff] text-white font-black rounded-xl uppercase tracking-widest text-xs transition-all duration-300 transform hover:scale-[1.02] shadow-xl hover:shadow-[0_0_25px_rgba(217,70,239,0.4)] cursor-none"
+        >
+          Transmit Secure Payload
+        </button>
+      </form>
+    </section>
+
+    <!-- Terminal Footer -->
+    <footer
+      class="py-12 border-t border-gray-900 text-center text-[10px] text-gray-600 font-mono relative z-10"
+    >
+      <p>&copy; 2026 MD RAHAMAT ALI. ALL SYSTEM VECTORS STABILIZED.</p>
+    </footer>
+
+    <!-- COMPLETE INTEGRATED WORKING SCRIPT LOGIC -->
+    <!-- COMPLETE INTEGRATED WORKING SCRIPT LOGIC (PURE DATIVE 3D - NO EXTERNAL LIBRARIES NEEDED) -->
+    <script>
+      // ==========================================
+      // 1. MOUSE CURSOR TRAILER BALL SCRIPT
+      // ==========================================
+      const cursorBall = document.getElementById("custom-cursor");
+      document.addEventListener("mousemove", (e) => {
+        cursorBall.style.left = e.clientX + "px";
+        cursorBall.style.top = e.clientY + "px";
+      });
+
+      document.querySelectorAll("a, button").forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          cursorBall.style.width = "45px";
+          cursorBall.style.height = "45px";
+          cursorBall.style.backgroundColor = "rgba(0, 240, 255, 0.2)";
+        });
+        link.addEventListener("mouseleave", () => {
+          cursorBall.style.width = "20px";
+          cursorBall.style.height = "20px";
+          cursorBall.style.backgroundColor = "transparent";
+        });
+      });
+
+      // ==========================================
+      // 2. INTERACTIVE DRAG ROTATION FOR CSS 3D SPHERE
+      // ==========================================
+      const sphere = document.getElementById("css-3d-sphere");
+      const wrapper = document.getElementById("canvas-wrapper");
+
+      let isDragging = false;
+      let previousMousePosition = { x: 0, y: 0 };
+      let currentRotation = { x: 0, y: 0 };
+
+      if (wrapper && sphere) {
+        wrapper.addEventListener("mousedown", (e) => {
+          isDragging = true;
+          sphere.style.animation = "none"; // Drag karte waqt auto-rotation stop hogi
+          previousMousePosition = { x: e.clientX, y: e.clientY };
+        });
+
+        document.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+
+          const deltaMove = {
+            x: e.clientX - previousMousePosition.x,
+            y: e.clientY - previousMousePosition.y,
+          };
+
+          // Cursor movement ke hisab se 3D rotation update parameters calculate honge
+          currentRotation.y += deltaMove.x * 0.5;
+          currentRotation.x -= deltaMove.y * 0.5;
+
+          sphere.style.transform = `rotateX(${currentRotation.x}deg) rotateY(${currentRotation.y}deg)`;
+
+          previousMousePosition = { x: e.clientX, y: e.clientY };
+        });
+
+        document.addEventListener("mouseup", () => {
+          if (isDragging) {
+            isDragging = false;
+            // Idle auto-rotation loop ko wapas shuru karega
+            sphere.style.animation = "rotate-idle 12s linear infinite";
+          }
+        });
+      }
+
+      // ==========================================
+      // 3. CONTACT FORM SECURE VALIDATION
+      // ==========================================
+      const contactForm = document.getElementById("contactForm");
+      if (contactForm) {
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("name").value.trim();
+          if (name) {
+            alert(
+              `Data stream synchronized! Connection handshake successful with node: ${name}.`,
+            );
+            this.reset();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
